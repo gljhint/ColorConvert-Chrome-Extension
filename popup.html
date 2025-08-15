@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColorConvert Tools</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="popup-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <img src="icons/icon32.png" alt="ColorConvert">
+                <span>ColorConvert</span>
+            </div>
+            <div class="header-buttons">
+                <button id="settings-btn" class="icon-btn" title="Settings">⚙️</button>
+                <button id="help-btn" class="icon-btn" title="Help">❓</button>
+            </div>
+        </div>
+
+        <!-- Main Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="picker">🎨 Pick</button>
+            <button class="tab-btn" data-tab="converter">🔄 Convert</button>
+            <button class="tab-btn" data-tab="palette">🌈 Palette</button>
+            <button class="tab-btn" data-tab="analyzer">🔍 Check</button>
+        </div>
+
+        <!-- Color Picker Tab -->
+        <div id="picker-tab" class="tab-content active">
+            <div class="picker-section">
+                <button id="pick-color-btn" class="primary-btn" title="Use color picker below, or right-click on page → ColorConvert Tools → Pick Color">
+                    <span class="btn-icon">🎯</span>
+                    Pick Color from Page
+                </button>
+                
+                <div class="color-input-group">
+                    <label for="color-input">Enter Color:</label>
+                    <div class="input-row">
+                        <input type="text" id="color-input" placeholder="#FF0000 or rgb(255,0,0)" />
+                        <input type="color" id="color-picker" value="#ff0000" />
+                    </div>
+                </div>
+
+                <div id="current-color" class="color-display">
+                    <div class="color-preview" style="background-color: #ff0000;"></div>
+                    <div class="color-info">
+                        <div class="color-value">#FF0000</div>
+                        <div class="color-formats">
+                            <div class="format-item">RGB: 255, 0, 0</div>
+                            <div class="format-item">HSL: 0, 100%, 50%</div>
+                        </div>
+                    </div>
+                    <button class="copy-btn" data-color="#FF0000">📋</button>
+                </div>
+
+                <div class="quick-actions">
+                    <button id="save-color-btn" class="action-btn">💾 Save</button>
+                    <button id="random-color-btn" class="action-btn">🎲 Random</button>
+                    <button id="harmonies-btn" class="action-btn">🎭 Harmony</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Color Converter Tab -->
+        <div id="converter-tab" class="tab-content">
+            <div class="converter-section">
+                <div class="format-selectors">
+                    <div class="format-group">
+                        <label>From:</label>
+                        <select id="from-format">
+                            <option value="hex">HEX</option>
+                            <option value="rgb">RGB</option>
+                            <option value="hsl">HSL</option>
+                            <option value="hsv">HSV</option>
+                            <option value="cmyk">CMYK</option>
+                            <option value="lab">LAB</option>
+                            <option value="lch">LCH</option>
+                        </select>
+                    </div>
+                    <div class="format-group">
+                        <label>To:</label>
+                        <select id="to-format">
+                            <option value="hex">HEX</option>
+                            <option value="rgb" selected>RGB</option>
+                            <option value="hsl">HSL</option>
+                            <option value="hsv">HSV</option>
+                            <option value="cmyk">CMYK</option>
+                            <option value="lab">LAB</option>
+                            <option value="lch">LCH</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="conversion-input">
+                    <textarea id="input-colors" placeholder="Enter colors to convert (one per line):
+#FF0000
+rgb(0, 255, 0)
+hsl(240, 100%, 50%)"></textarea>
+                </div>
+
+                <button id="convert-btn" class="primary-btn">Convert All</button>
+
+                <div id="conversion-results" class="results-section">
+                    <!-- Results will be populated here -->
+                </div>
+
+                <div class="converter-actions">
+                    <button id="copy-results-btn" class="action-btn">📋 Copy</button>
+                    <button id="export-csv-btn" class="action-btn">📤 CSV</button>
+                    <button id="clear-results-btn" class="action-btn">🗑️ Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Palette Tab -->
+        <div id="palette-tab" class="tab-content">
+            <div class="palette-section">
+                <div class="palette-controls">
+                    <button id="generate-palette-btn" class="primary-btn">
+                        🌈 Generate from Page
+                    </button>
+                    
+                    <div class="palette-options">
+                        <label>Base Color:</label>
+                        <div class="input-row">
+                            <input type="text" id="palette-base-color" value="#3498db" />
+                            <input type="color" id="palette-color-picker" value="#3498db" />
+                        </div>
+                    </div>
+
+                    <div class="harmony-types">
+                        <label>Harmony Type:</label>
+                        <select id="harmony-type">
+                            <option value="complementary">Complementary</option>
+                            <option value="triadic">Triadic</option>
+                            <option value="analogous">Analogous</option>
+                            <option value="monochromatic">Monochromatic</option>
+                            <option value="splitComplementary">Split Complementary</option>
+                        </select>
+                    </div>
+
+                    <button id="generate-harmony-btn" class="secondary-btn">Generate Harmony</button>
+                </div>
+
+                <div id="generated-palette" class="palette-display">
+                    <!-- Palette colors will be shown here -->
+                </div>
+
+                <div class="palette-actions">
+                    <button id="save-palette-btn" class="action-btn">💾 Save</button>
+                    <button id="export-palette-btn" class="action-btn">📤 Export</button>
+                    <button id="apply-palette-btn" class="action-btn">✨ Apply</button>
+                </div>
+
+                <div class="saved-palettes">
+                    <h4>Saved Palettes</h4>
+                    <div id="palette-list" class="palette-list">
+                        <!-- Saved palettes will be shown here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analyzer Tab -->
+        <div id="analyzer-tab" class="tab-content">
+            <div class="analyzer-section">
+                <div class="analyzer-controls">
+                    <button id="analyze-page-btn" class="primary-btn">
+                        🔍 Analyze Page Colors & Accessibility
+                    </button>
+                    
+                    <div class="analysis-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="include-element-details" checked>
+                            Include element details for issues
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="highlight-issues" checked>
+                            Highlight issues on page
+                        </label>
+                    </div>
+                </div>
+
+                <div id="analysis-results" class="analysis-results">
+                    <div class="analysis-summary">
+                        <h4>Page Analysis</h4>
+                        <div id="color-count" class="stat">Colors found: <span>0</span></div>
+                        <div id="contrast-issues" class="stat">Contrast issues: <span>0</span></div>
+                    </div>
+
+                    <div class="color-breakdown">
+                        <h4>Color Breakdown</h4>
+                        <div id="dominant-colors" class="color-grid">
+                            <!-- Dominant colors will be shown here -->
+                        </div>
+                    </div>
+
+                    <div class="accessibility-report">
+                        <h4>Accessibility Report</h4>
+                        <div id="accessibility-summary" class="accessibility-summary">
+                            <!-- Accessibility summary will be shown here -->
+                        </div>
+                        <div id="contrast-issues-list" class="issues-list">
+                            <!-- Contrast issues will be listed here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analyzer-actions">
+                    <button id="export-analysis-btn" class="action-btn">📤 Export Report</button>
+                    <button id="fix-contrast-btn" class="action-btn">🛠️ Suggest Fixes</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Colors -->
+        <div class="recent-section">
+            <h4>Recent Colors</h4>
+            <div id="recent-colors" class="color-history">
+                <!-- Recent colors will be shown here -->
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <a href="https://colorconvert.net" target="_blank" class="footer-link">Visit ColorConvert.net</a>
+            <div class="version">v1.0.0</div>
+        </div>
+    </div>
+
+    <!-- Color Details Modal -->
+    <div id="color-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Color Details</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="color-details">
+                    <!-- Color details will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container">
+        <!-- Toast messages will appear here -->
+    </div>
+
+    <script src="utils/color-utils.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

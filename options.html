@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColorConvert Extension Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="icons/icon48.png" alt="ColorConvert">
+                    <h1>ColorConvert Settings</h1>
+                </div>
+                <div class="version">v1.0.0</div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="settings-container">
+                <!-- General Settings -->
+                <section class="settings-section">
+                    <h2>🎨 General Settings</h2>
+                    
+                    <div class="setting-item">
+                        <label for="default-format">Default Color Format:</label>
+                        <select id="default-format">
+                            <option value="hex">HEX</option>
+                            <option value="rgb">RGB</option>
+                            <option value="hsl">HSL</option>
+                            <option value="hsv">HSV</option>
+                            <option value="cmyk">CMYK</option>
+                            <option value="lab">LAB</option>
+                            <option value="lch">LCH</option>
+                        </select>
+                        <small>The default format to display and copy colors in.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="color-precision">Color Precision:</label>
+                        <select id="color-precision">
+                            <option value="0">0 decimal places</option>
+                            <option value="1">1 decimal place</option>
+                            <option value="2">2 decimal places</option>
+                            <option value="3">3 decimal places</option>
+                        </select>
+                        <small>Number of decimal places for color values.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="uppercase-hex">
+                            Use uppercase for HEX colors
+                        </label>
+                        <small>Display HEX colors in uppercase (e.g., #FF0000 instead of #ff0000).</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="css-format">
+                            Use CSS format for colors
+                        </label>
+                        <small>Include CSS function names (e.g., rgb(255, 0, 0) instead of 255, 0, 0).</small>
+                    </div>
+                </section>
+
+                <!-- Picker Settings -->
+                <section class="settings-section">
+                    <h2>🎯 Color Picker Settings</h2>
+                    
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="enable-hotkeys">
+                            Enable keyboard shortcuts
+                        </label>
+                        <small>Use Ctrl+Shift+P to activate color picker, Ctrl+Shift+A to analyze colors.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="show-preview">
+                            Show color preview while picking
+                        </label>
+                        <small>Display a preview window while using the color picker.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="highlight-elements">
+                            Highlight elements while picking
+                        </label>
+                        <small>Highlight the element you're hovering over while picking colors.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="picker-auto-copy">Auto-copy picked colors:</label>
+                        <select id="picker-auto-copy">
+                            <option value="none">Don't auto-copy</option>
+                            <option value="default">Copy in default format</option>
+                            <option value="hex">Always copy as HEX</option>
+                            <option value="rgb">Always copy as RGB</option>
+                        </select>
+                        <small>Automatically copy picked colors to clipboard.</small>
+                    </div>
+                </section>
+
+                <!-- History Settings -->
+                <section class="settings-section">
+                    <h2>📚 History & Storage</h2>
+                    
+                    <div class="setting-item">
+                        <label for="max-recent-colors">Maximum recent colors:</label>
+                        <input type="number" id="max-recent-colors" min="5" max="100" value="20">
+                        <small>Number of recent colors to keep in history.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="max-saved-palettes">Maximum saved palettes:</label>
+                        <input type="number" id="max-saved-palettes" min="5" max="50" value="20">
+                        <small>Number of palettes you can save.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="auto-save-picked">
+                            Auto-save picked colors to history
+                        </label>
+                        <small>Automatically add picked colors to your recent colors list.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="action-buttons">
+                            <button id="clear-history-btn" class="danger-btn">Clear Color History</button>
+                            <button id="clear-palettes-btn" class="danger-btn">Clear Saved Palettes</button>
+                            <button id="export-data-btn" class="secondary-btn">Export Data</button>
+                            <button id="import-data-btn" class="secondary-btn">Import Data</button>
+                        </div>
+                        <small>Manage your saved colors and palettes.</small>
+                    </div>
+                </section>
+
+                <!-- Analyzer Settings -->
+                <section class="settings-section">
+                    <h2>🔍 Page Analyzer Settings</h2>
+                    
+                    <div class="setting-item">
+                        <label for="max-elements-analyze">Maximum elements to analyze:</label>
+                        <select id="max-elements-analyze">
+                            <option value="500">500 elements</option>
+                            <option value="1000">1000 elements</option>
+                            <option value="2000">2000 elements</option>
+                            <option value="5000">5000 elements (may be slow)</option>
+                        </select>
+                        <small>Limit the number of elements analyzed for better performance.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="contrast-threshold">Contrast ratio threshold:</label>
+                        <select id="contrast-threshold">
+                            <option value="3">3:1 (AA Large)</option>
+                            <option value="4.5">4.5:1 (AA Normal)</option>
+                            <option value="7">7:1 (AAA)</option>
+                        </select>
+                        <small>Minimum contrast ratio to consider accessible.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="include-pseudo-elements">
+                            Include pseudo-elements in analysis
+                        </label>
+                        <small>Analyze ::before and ::after pseudo-elements (experimental).</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="show-element-info">
+                            Show element information in results
+                        </label>
+                        <small>Include element tags and selectors in analysis results.</small>
+                    </div>
+                </section>
+
+                <!-- Notifications -->
+                <section class="settings-section">
+                    <h2>🔔 Notifications & UI</h2>
+                    
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="enable-notifications">
+                            Enable notifications
+                        </label>
+                        <small>Show desktop notifications for important actions.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="enable-right-click">
+                            Enable right-click menu
+                        </label>
+                        <small>Add ColorConvert options to the right-click context menu.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="enable-toasts">
+                            Enable toast messages
+                        </label>
+                        <small>Show brief toast messages for feedback.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="toast-duration">Toast message duration:</label>
+                        <select id="toast-duration">
+                            <option value="2000">2 seconds</option>
+                            <option value="3000">3 seconds</option>
+                            <option value="5000">5 seconds</option>
+                            <option value="10000">10 seconds</option>
+                        </select>
+                        <small>How long toast messages should be displayed.</small>
+                    </div>
+                </section>
+
+                <!-- Advanced Settings -->
+                <section class="settings-section">
+                    <h2>⚙️ Advanced Settings</h2>
+                    
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="debug-mode">
+                            Enable debug mode
+                        </label>
+                        <small>Show additional debug information in console (for troubleshooting).</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="performance-mode">
+                            Performance mode
+                        </label>
+                        <small>Reduce visual effects and animations for better performance.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="color-similarity-threshold">Color similarity threshold:</label>
+                        <input type="range" id="color-similarity-threshold" min="1" max="20" value="5">
+                        <span class="range-value">5</span>
+                        <small>How similar colors need to be to be considered the same (1=very strict, 20=very loose).</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="experimental-features">
+                            Enable experimental features
+                        </label>
+                        <small>Enable beta features that are still in development.</small>
+                    </div>
+                </section>
+
+                <!-- Action Buttons -->
+                <section class="settings-section">
+                    <h2>💾 Settings Management</h2>
+                    
+                    <div class="setting-item">
+                        <div class="action-buttons">
+                            <button id="save-settings-btn" class="primary-btn">Save Settings</button>
+                            <button id="reset-settings-btn" class="secondary-btn">Reset to Defaults</button>
+                            <button id="export-settings-btn" class="secondary-btn">Export Settings</button>
+                            <button id="import-settings-btn" class="secondary-btn">Import Settings</button>
+                        </div>
+                        <small>Manage your extension settings.</small>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="https://colorconvert.net" target="_blank">Visit ColorConvert.net</a>
+                </div>
+                <div class="footer-info">
+                    <p>© 2025 ColorConvert.net - Professional Color Tools</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Success Message -->
+    <div id="success-message" class="success-message">
+        Settings saved successfully!
+    </div>
+
+    <!-- Import File Input -->
+    <input type="file" id="file-import" accept=".json" style="display: none;">
+
+    <script src="options.js"></script>
+</body>
+</html>

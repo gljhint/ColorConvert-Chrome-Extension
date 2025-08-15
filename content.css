@@ -1,0 +1,447 @@
+/* ColorConvert Chrome Extension - Content Styles */
+
+/* 确保所有样式都有最高优先级 */
+.colorconvert-picker-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(0, 0, 0, 0.1) !important;
+    z-index: 2147483647 !important;
+    cursor: crosshair !important;
+    pointer-events: all !important;
+    user-select: none !important;
+}
+
+.colorconvert-picker-preview {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 250px !important;
+    min-height: 140px !important;
+    background: white !important;
+    border: 2px solid #333 !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+    z-index: 2147483648 !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3) !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 12px !important;
+    color: #333 !important;
+    pointer-events: none !important;
+    line-height: 1.4 !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.colorconvert-picker-header {
+    font-weight: 600 !important;
+    margin-bottom: 10px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid #eee !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-size: 14px !important;
+}
+
+.colorconvert-color-samples {
+    display: flex !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+}
+
+.colorconvert-color-sample {
+    width: 40px !important;
+    height: 40px !important;
+    border: 2px solid #ddd !important;
+    border-radius: 6px !important;
+    position: relative !important;
+    background-image: 
+        linear-gradient(45deg, #f0f0f0 25%, transparent 25%), 
+        linear-gradient(-45deg, #f0f0f0 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #f0f0f0 75%), 
+        linear-gradient(-45deg, transparent 75%, #f0f0f0 75%) !important;
+    background-size: 8px 8px !important;
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0px !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+.colorconvert-color-sample::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    border-radius: 4px !important;
+}
+
+.colorconvert-color-info {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    margin-bottom: 4px !important;
+}
+
+.colorconvert-color-info > div {
+    margin-bottom: 3px !important;
+}
+
+.colorconvert-color-value {
+    font-family: 'Courier New', monospace !important;
+    font-weight: 600 !important;
+    color: #2563eb !important;
+    background: #f1f5f9 !important;
+    padding: 1px 4px !important;
+    border-radius: 3px !important;
+}
+
+.colorconvert-instructions {
+    font-size: 10px !important;
+    color: #666 !important;
+    text-align: center !important;
+    padding: 6px !important;
+    background: #f8f9fa !important;
+    border-radius: 4px !important;
+    margin-top: 8px !important;
+    border: 1px solid #e9ecef !important;
+}
+
+.colorconvert-element-highlight {
+    outline: 2px solid #2563eb !important;
+    outline-offset: 2px !important;
+    background: rgba(37, 99, 235, 0.1) !important;
+    position: relative !important;
+}
+
+.colorconvert-element-highlight::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -2px !important;
+    left: -2px !important;
+    right: -2px !important;
+    bottom: -2px !important;
+    border: 2px solid #2563eb !important;
+    border-radius: 4px !important;
+    pointer-events: none !important;
+    z-index: 2147483646 !important;
+}
+
+.colorconvert-toast {
+    position: fixed !important;
+    top: 20px !important;
+    left: 50% !important;
+    transform: translateX(-50%) translateY(-20px) !important;
+    background: #333 !important;
+    color: white !important;
+    padding: 12px 20px !important;
+    border-radius: 6px !important;
+    z-index: 2147483649 !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 14px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+    opacity: 0 !important;
+    transition: all 0.3s ease !important;
+    pointer-events: none !important;
+    backdrop-filter: blur(10px) !important;
+    max-width: 90vw !important;
+    text-align: center !important;
+}
+
+.colorconvert-toast.show {
+    opacity: 1 !important;
+    transform: translateX(-50%) translateY(0) !important;
+}
+
+.colorconvert-toast.success {
+    background: #10b981 !important;
+}
+
+.colorconvert-toast.error {
+    background: #ef4444 !important;
+}
+
+.colorconvert-toast.warning {
+    background: #f59e0b !important;
+    color: #1f2937 !important;
+}
+
+.colorconvert-toast.info {
+    background: #3b82f6 !important;
+}
+
+.colorconvert-analysis-overlay {
+    position: fixed !important;
+    top: 20px !important;
+    left: 20px !important;
+    width: 320px !important;
+    max-height: 500px !important;
+    background: white !important;
+    border: 2px solid #333 !important;
+    border-radius: 8px !important;
+    z-index: 2147483647 !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3) !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 12px !important;
+    overflow: hidden !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.colorconvert-analysis-header {
+    padding: 12px !important;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    font-size: 14px !important;
+}
+
+.colorconvert-analysis-content {
+    padding: 12px !important;
+    max-height: 400px !important;
+    overflow-y: auto !important;
+    line-height: 1.4 !important;
+}
+
+.colorconvert-analysis-content::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+.colorconvert-analysis-content::-webkit-scrollbar-track {
+    background: #f1f1f1 !important;
+    border-radius: 3px !important;
+}
+
+.colorconvert-analysis-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1 !important;
+    border-radius: 3px !important;
+}
+
+.colorconvert-analysis-content::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8 !important;
+}
+
+.colorconvert-close-btn {
+    background: rgba(255,255,255,0.2) !important;
+    border: none !important;
+    color: white !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 50% !important;
+    cursor: pointer !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: background 0.2s ease !important;
+}
+
+.colorconvert-close-btn:hover {
+    background: rgba(255,255,255,0.3) !important;
+}
+
+/* 分析结果特定样式 */
+.colorconvert-color-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-bottom: 6px !important;
+    padding: 4px !important;
+    border-radius: 4px !important;
+    transition: background 0.2s ease !important;
+}
+
+.colorconvert-color-item:hover {
+    background: #f8f9fa !important;
+}
+
+.colorconvert-color-swatch {
+    width: 20px !important;
+    height: 20px !important;
+    border: 1px solid #ddd !important;
+    border-radius: 3px !important;
+    flex-shrink: 0 !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+}
+
+.colorconvert-color-details {
+    flex: 1 !important;
+    font-size: 11px !important;
+}
+
+.colorconvert-color-name {
+    font-family: monospace !important;
+    font-weight: 600 !important;
+    color: #2563eb !important;
+}
+
+.colorconvert-color-usage {
+    color: #666 !important;
+    font-size: 10px !important;
+}
+
+/* 无障碍报告样式 */
+.colorconvert-issue-item {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+    padding: 6px !important;
+    background: #f8f9fa !important;
+    border-radius: 4px !important;
+    border-left: 3px solid #e5e7eb !important;
+}
+
+.colorconvert-issue-item.fail {
+    border-left-color: #ef4444 !important;
+    background: #fef2f2 !important;
+}
+
+.colorconvert-issue-item.warning {
+    border-left-color: #f59e0b !important;
+    background: #fffbeb !important;
+}
+
+.colorconvert-issue-severity {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+    margin-top: 4px !important;
+    flex-shrink: 0 !important;
+}
+
+.colorconvert-issue-severity.fail {
+    background: #ef4444 !important;
+}
+
+.colorconvert-issue-severity.warning {
+    background: #f59e0b !important;
+}
+
+.colorconvert-issue-details {
+    flex: 1 !important;
+    font-size: 11px !important;
+}
+
+.colorconvert-issue-element {
+    font-weight: 600 !important;
+    margin-bottom: 2px !important;
+}
+
+.colorconvert-issue-contrast {
+    color: #666 !important;
+    margin-bottom: 2px !important;
+}
+
+.colorconvert-issue-colors {
+    font-size: 10px !important;
+    color: #888 !important;
+    font-family: monospace !important;
+}
+
+/* 响应式调整 */
+@media (max-width: 480px) {
+    .colorconvert-picker-preview {
+        width: 220px !important;
+        right: 10px !important;
+        top: 10px !important;
+    }
+    
+    .colorconvert-analysis-overlay {
+        width: 280px !important;
+        left: 10px !important;
+        top: 10px !important;
+        max-height: 70vh !important;
+    }
+    
+    .colorconvert-toast {
+        max-width: 95vw !important;
+        font-size: 13px !important;
+        padding: 10px 16px !important;
+    }
+}
+
+/* 防止与网站样式冲突 */
+.colorconvert-picker-overlay,
+.colorconvert-picker-preview,
+.colorconvert-analysis-overlay,
+.colorconvert-toast,
+.colorconvert-picker-overlay * {
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.colorconvert-picker-preview *,
+.colorconvert-analysis-overlay * {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    color: inherit !important;
+}
+
+/* 确保元素可见性 */
+.colorconvert-picker-overlay,
+.colorconvert-picker-preview,
+.colorconvert-analysis-overlay,
+.colorconvert-toast {
+    visibility: visible !important;
+    display: block !important;
+    opacity: 1 !important;
+}
+
+/* 动画效果 */
+@keyframes colorconvert-fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes colorconvert-slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.colorconvert-picker-preview {
+    animation: colorconvert-fadeIn 0.2s ease-out !important;
+}
+
+.colorconvert-analysis-overlay {
+    animation: colorconvert-slideDown 0.3s ease-out !important;
+}
+
+/* 高对比度模式适配 */
+@media (prefers-contrast: high) {
+    .colorconvert-picker-preview,
+    .colorconvert-analysis-overlay {
+        border-width: 3px !important;
+        box-shadow: 0 0 0 1px #000 !important;
+    }
+    
+    .colorconvert-element-highlight {
+        outline-width: 3px !important;
+    }
+}
+
+/* 减少动画模式适配 */
+@media (prefers-reduced-motion: reduce) {
+    .colorconvert-picker-preview,
+    .colorconvert-analysis-overlay,
+    .colorconvert-toast {
+        animation: none !important;
+        transition: none !important;
+    }
+}
